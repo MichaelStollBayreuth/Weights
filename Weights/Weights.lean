@@ -6,12 +6,6 @@ public import Weights.Auxiliary
 
 import Mathlib.RingTheory.Int.Basic
 
--- `Weight n d` is a semireducible alias for `Fin n.succ → ℕ`; it must not be reducible, or the
--- product order would be found for `Weight n d` in place of the dominance order defined below.
--- Since Lean v4.33 the stricter type-correctness check then rejects the application `w j` at
--- `implicit` transparency, which blocks `rw`/`simp` on nearly every statement in this project.
-set_option backward.isDefEq.respectTransparency.types false
-
 /-!
 # Formalize some parts of the theory of weights
 
@@ -72,8 +66,12 @@ have entries bounded by the degree $d$. See `Weight.dom_by_max_le_d` and `Weight
 ### Weights
 -/
 
+-- `Weight n d` must stay opaque to instance search, or the product order of `Fin n.succ → ℕ`
+-- would be found in place of the dominance order `Weight.Preorder`. `implicit_reducible` keeps it
+-- so, but unfolds it at `implicit` transparency, at which `rw` and `simp` type-check the
+-- application `w j` of a weight.
 /-- A *weight* of *dimension* `n` and *degree* `d` is a map from `{0..n}` to `ℕ`. -/
-def Weight (n _d : ℕ) : Type := Fin n.succ → ℕ
+@[implicit_reducible] def Weight (n _d : ℕ) : Type := Fin n.succ → ℕ
 -- deriving One, AddCommMonoid -- does not work
 
 namespace Weight
