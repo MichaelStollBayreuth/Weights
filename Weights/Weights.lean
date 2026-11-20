@@ -408,7 +408,8 @@ lemma E_dom_mono [NeZero d] {w w' : Weight n d} (hw : w 0 = 0) (hw' : w' 0 = 0) 
   simpa only [mul_zero, tsub_zero] using h
 
 /-- If `w` and `w'` dominate each other and both have first entry zero, then `E w = E w'`.-/
-lemma E_dom_eq [NeZero d] {w w' : Weight n d} (hw : w 0 = 0) (hw' : w' 0 = 0) (h₁ : w ≤d w') (h₂ : w' ≤d w) :
+lemma E_dom_eq [NeZero d] {w w' : Weight n d} (hw : w 0 = 0) (hw' : w' 0 = 0) (h₁ : w ≤d w')
+    (h₂ : w' ≤d w) :
     w.E = w'.E :=
   le_antisymm (E_dom_mono hw hw' h₁) (E_dom_mono hw' hw h₂)
 

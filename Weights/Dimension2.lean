@@ -305,7 +305,8 @@ lemma dom_of_mem_interior_left (d : ℕ) [NeZero d] {a b : ℕ} {I : BasicInterv
   calc
     _ = 1 * pair' (of_fraction d I.a₁ I.b₁) (v i) + 0 * pair' (of_fraction d I.a₂ I.b₂) (v i) := by
         simp
-    _ ≤ k₁ * pair' (of_fraction d I.a₁ I.b₁) (v i) + k₂ * pair' (of_fraction d I.a₂ I.b₂) (v i) := by
+    _ ≤ k₁ * pair' (of_fraction d I.a₁ I.b₁) (v i) +
+          k₂ * pair' (of_fraction d I.a₂ I.b₂) (v i) := by
         gcongr <;> bound
     _ = _ := by
         rw [h₁, h₂, pair'_of_fraction_add, Pi.add_apply, pair'_of_fraction_mul,
@@ -358,7 +359,8 @@ lemma dom_of_mem_interior_right (d : ℕ) [NeZero d] {a b : ℕ} {I : BasicInter
   calc
     _ = 0 * pair' (of_fraction d I.a₁ I.b₁) (v i) + 1 * pair' (of_fraction d I.a₂ I.b₂) (v i) := by
         simp
-    _ ≤ k₁ * pair' (of_fraction d I.a₁ I.b₁) (v i) + k₂ * pair' (of_fraction d I.a₂ I.b₂) (v i) := by
+    _ ≤ k₁ * pair' (of_fraction d I.a₁ I.b₁) (v i) +
+          k₂ * pair' (of_fraction d I.a₂ I.b₂) (v i) := by
         gcongr <;> bound
     _ = _ := by
         rw [h₁, h₂, pair'_of_fraction_add, Pi.add_apply, pair'_of_fraction_mul,

@@ -95,7 +95,8 @@ lemma trunc_dom' {w : Weight n d} (hE : w.trunc.E = w.E) : w ≤d w.trunc := by
   exact Nat.sub_le_sub_left (trunc_pair_le_pair w a) _
 
 /-- The converse: if `w` dominates `trunc w` and `w 0 = 0`, then `E (trunc w) = E w`. -/
-lemma E_trunc_eq_E_of_dom [NeZero d] {w : Weight n d} (h : w ≤d w.trunc) (h' : w 0 = 0) : w.trunc.E = w.E :=
+lemma E_trunc_eq_E_of_dom [NeZero d] {w : Weight n d} (h : w ≤d w.trunc) (h' : w 0 = 0) :
+    w.trunc.E = w.E :=
   E_dom_eq (trunc_zero h') h' (trunc_dom _) h
 
 /-!
@@ -313,21 +314,8 @@ lemma dom_of_dom_perm {w w' : Weight n d} (hw : Monotone w) (hd : w ≤d w') : w
 lemma dom_of_dom_perm' {w w' : Weight n d} (hw' : Monotone w') (hd : w ≤d w') :
     w.sorted ≤d w' := by
   convert dom_of_dom_perm (sorted_is_Monotone w) ((dom_perm w w' (Tuple.sort w)).mpr hd)
-  rw [sorted, comp_comp]
-  have help : w' = w'.comp (Tuple.sort w') ↔ Monotone w' := by
-    change w' ∘ Equiv.refl _ = _ ↔ Monotone (w' ∘ Equiv.refl _)
-    exact Tuple.comp_sort_eq_comp_iff_monotone
-  rw [help.mpr hw', comp_comp, eq_comm]
-  apply Tuple.comp_sort_eq_comp_iff_monotone.mpr
-  let w'' := (w'.comp (Tuple.sort w)).comp (Tuple.sort (w'.comp (Tuple.sort w)))
-  have hw'' : Monotone w'' := sorted_is_Monotone _
-  have h : w'' = w' ∘ ⇑(Tuple.sort w' * (Tuple.sort w *
-                    Tuple.sort ((w'.comp (Tuple.sort w')).comp (Tuple.sort w)))) := by
-    simp only [Weight.comp, Equiv.Perm.coe_mul]
-    rw [← Function.comp_assoc w' (Tuple.sort w'), Tuple.sort_eq_refl_iff_monotone.mpr hw']
-    simp only [Equiv.coe_refl, Function.comp_id]
-    rfl
-  rwa [← h]
+  simp [sorted, Weight.comp, Tuple.comp_perm_comp_sort_eq_comp_sort,
+    Tuple.sort_eq_refl_iff_monotone.mpr hw']
 
 /-!
 ### Minimal complete sets of weight vectors
@@ -366,7 +354,8 @@ lemma M_is_complete [NeZero d] : complete_set (M n d) := by
     exact hf (this h')
 
 /-- If a normalized weight `w` dominates a weight `w' ∈ M n d`, then `w = w'`. -/
-lemma eq_of_dom_in_M [NeZero d] {w w' : Weight n d} (hw : w.normalized) (hd : w ≤d w') (hM : w' ∈ M n d) :
+lemma eq_of_dom_in_M [NeZero d] {w w' : Weight n d} (hw : w.normalized) (hd : w ≤d w')
+    (hM : w' ∈ M n d) :
     w = w' :=
   (eq_of_dom_and_min' hM.1 hw hd hM.2).symm
 
