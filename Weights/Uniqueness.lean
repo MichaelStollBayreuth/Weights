@@ -393,7 +393,7 @@ lemma not_in_M_of_dom_ne [NeZero d] {w : Weight n d}
     (hw : ∃ w' : Weight n d, w'.normalized ∧ w' ≤d w ∧ w' ≠ w) :
     w ∉ M n d := by
   obtain ⟨w', hw'₁, hw'₂, hw'₃⟩ := hw
-  by_contra! hf
+  intro hf
   exact hw'₃ (eq_of_dom_in_M hw'₁ hw'₂ hf)
 
 /-- Non-zero elements of `M n d` have coprime entries. -/
@@ -403,7 +403,7 @@ lemma gcd_eq_one_of_in_M [NeZero d] {w : Weight n d} (h₀ : w ≠ 0) (hM : w �
   by_contra hfg
   have hg : 1 < g := by
     refine lt_of_le_of_ne (Nat.one_le_iff_ne_zero.mpr ?_) (Ne.symm hfg)
-    by_contra! hg
+    intro hg
     have h₀' : w = 0
     · ext
       simp only [Finset.mem_univ, Finset.gcd_eq_zero_iff.mp hg, zero_apply]
